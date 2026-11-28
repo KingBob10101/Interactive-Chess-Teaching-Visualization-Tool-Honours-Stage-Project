@@ -7,14 +7,31 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        
-        <TextBox
+        <StackPanel>
+
+
+            <TextBlock
+            x:Name="Board"
             Width="auto"
             Height="auto"
             VerticalAlignment="Top"
             Margin="10"
-            FontSize="16"
-            Text="TEST" />
+            FontSize="16"/>
+
+            <TextBox
+                x:Name ="UserMove">
+                
+            </TextBox>
+
+            <Button
+            x:Name="NextMoveButton"
+            Click="NextMoveButton_Click"
+            Content="Next Move"
+            HorizontalAlignment="Left"
+            Margin="10,10,0,0"
+            VerticalAlignment="Bottom"
+            Width="75"/>
+        </StackPanel>
 
     </Grid>
 </Window>
