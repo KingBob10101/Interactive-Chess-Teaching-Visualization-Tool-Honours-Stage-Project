@@ -5,33 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Chess_Visualization_Tool"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" 
+        Height="600" 
+        Width="1000"
+        Background="BurlyWood"
+        >
     <Grid>
-        <StackPanel>
-
-
-            <TextBlock
-            x:Name="Board"
-            Width="auto"
-            Height="auto"
-            VerticalAlignment="Top"
-            Margin="10"
-            FontSize="16"/>
-
-            <TextBox
-                x:Name ="UserMove">
-                
-            </TextBox>
-
-            <Button
-            x:Name="NextMoveButton"
-            Click="NextMoveButton_Click"
-            Content="Next Move"
-            HorizontalAlignment="Left"
-            Margin="10,10,0,0"
-            VerticalAlignment="Bottom"
-            Width="75"/>
-        </StackPanel>
 
     </Grid>
 </Window>

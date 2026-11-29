@@ -1,0 +1,65 @@
+﻿<Page x:Class="Chess_Visualization_Tool.ChessBoardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Chess_Visualization_Tool"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ChessBoardPage">
+
+    <Grid Margin="10">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Grid x:Name="BoardGridBoardGrid">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="60"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                    </Grid.ColumnDefinitions>
+                </Grid>
+
+
+                <TextBlock
+                    x:Name="Board"
+                    Width="auto"
+                    Height="auto"
+                    Margin="10"
+                    FontSize="16"/>
+            </StackPanel>
+
+            <TextBox
+                x:Name ="UserMove"
+                Margin="0,5,0,0"
+                Width="300"
+                HorizontalAlignment="Left">
+
+            </TextBox>
+
+            <Button
+                x:Name="NextMoveButton"
+                Click="NextMoveButton_Click"
+                Content="Next Move"
+                HorizontalAlignment="Left"
+                Margin="0,10,0,0"
+                VerticalAlignment="Bottom"
+                Width="75"/>
+        </StackPanel>
+
+    </Grid>
+</Page>
