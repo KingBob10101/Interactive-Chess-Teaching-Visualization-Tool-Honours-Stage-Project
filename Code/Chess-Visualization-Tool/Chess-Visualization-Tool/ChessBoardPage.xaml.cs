@@ -23,6 +23,8 @@ namespace Chess_Visualization_Tool
 
         private string[,] BoardArray;
 
+        string SelectedPiece = "";
+
         public ChessBoardPage()
         {
             InitializeComponent();
@@ -32,24 +34,6 @@ namespace Chess_Visualization_Tool
             BoardArray = ConvertBoardStateToArray(board);
 
             BuildBoard();
-        }
-
-        private void NextMoveButton_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                string start = UserMove.Text.ToString().Split(' ')[0];
-                string end = UserMove.Text.ToString().Split(' ')[1];
-                board.Move(new Move(start, end));
-                Board.Text = board.ToAscii();
-                BoardArray = ConvertBoardStateToArray(board);
-                UserMove.Text = "";
-                BuildBoard();
-            }
-            catch
-            {
-                // chess move invaild
-            }
         }
 
         private static string[,] ConvertBoardStateToArray(ChessBoard Board)
@@ -207,9 +191,42 @@ namespace Chess_Visualization_Tool
         {
             if (sender is Button Cell && Cell.Tag is string tag)
             {
-                UserMove.Text += ConvertToChessNotation(tag) + " ";
+                if (string.IsNullOrEmpty(SelectedPiece))
+                {
+                    SelectedPiece = ConvertToChessNotation(tag);
+                    HighlightCell(tag);
+                }
+                else
+                {
+                    try
+                    {
+                        board.Move(new Move(SelectedPiece, ConvertToChessNotation(tag)));
+                    }
+                    catch
+                    {
+                    }
+
+                    SelectedPiece = "";
+                    Board.Text = board.ToAscii();
+                    BoardArray = ConvertBoardStateToArray(board);
+                    BuildBoard();
+                }
             }
 
+        }
+
+        private void HighlightCell(string Cord)
+        {
+            string[] spiltCord = Cord.Split(',');
+            int x = int.Parse(spiltCord[0]);
+            int y = int.Parse(spiltCord[1]);
+            foreach (Button Cell in BoardGridBoardGrid.Children)
+            {
+                if (Cell.Tag is string tag && tag == $"{x},{y}")
+                {
+                    Cell.Background = Brushes.Yellow;
+                }
+            }
         }
 
         private static string GetImagePathForPiece(string Piece)
