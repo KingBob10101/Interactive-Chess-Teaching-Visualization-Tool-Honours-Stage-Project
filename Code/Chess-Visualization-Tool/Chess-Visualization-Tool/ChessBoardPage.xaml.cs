@@ -64,7 +64,7 @@ namespace Chess_Visualization_Tool
                 int j = 0;
                 foreach (char ch in BoardLines[i+ 1])
                 {
-                    if (!IsVaildPice(ch))
+                    if (!IsVaildPiece(ch))
                     {
                         continue;
                     }
@@ -78,7 +78,7 @@ namespace Chess_Visualization_Tool
             return BoardArray;
         }
 
-        private static bool IsVaildPice(char ch)
+        private static bool IsVaildPiece(char ch)
         {
             return char.ToLower(ch) switch
             {
@@ -152,14 +152,13 @@ namespace Chess_Visualization_Tool
             {
                 for (int j = 0; j < 8; j++)
                 {
-                    string Pice = BoardArray[i, j];
+                    string Piece = BoardArray[i, j];
 
                     Button BoardCell = new()
                     {
                         Tag = $"{j},{i}",
                         Foreground = Brushes.White,
                         BorderThickness = new Thickness(0,0,0,0),
-                        Content = Pice
                     };
 
                     BoardCell.Click += Cell_Click;
@@ -174,6 +173,20 @@ namespace Chess_Visualization_Tool
                         BoardCell.Background = Brushes.DarkGreen;
                         IsWhite = true;
                     }
+
+                    string imagePath = GetImagePathForPiece(Piece);
+                    if (!string.IsNullOrEmpty(imagePath))
+                    {
+                        Image image = new()
+                        {
+                            Source = new BitmapImage(new Uri(imagePath, UriKind.Absolute)),
+                        };
+
+                        RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.NearestNeighbor);
+
+                        BoardCell.Content = image;
+                    }
+
 
                     BoardGridBoardGrid.Children.Add(BoardCell);
                     Grid.SetRow(BoardCell, i);
@@ -197,6 +210,26 @@ namespace Chess_Visualization_Tool
                 UserMove.Text += ConvertToChessNotation(tag) + " ";
             }
 
+        }
+
+        private static string GetImagePathForPiece(string Piece)
+        {
+            return Piece switch
+            {
+                "P" => "pack://application:,,,/Images/White Pieces/spr_pawn_white.png",
+                "R" => "pack://application:,,,/Images/White Pieces/spr_tower_white.png",
+                "N" => "pack://application:,,,/Images/White Pieces/spr_knight_white.png",
+                "B" => "pack://application:,,,/Images/White Pieces/spr_bishop_white.png",
+                "Q" => "pack://application:,,,/Images/White Pieces/spr_queen_white.png",
+                "K" => "pack://application:,,,/Images/White Pieces/spr_king_white.png",
+                "p" => "pack://application:,,,/Images/Black Pieces/spr_pawn_black.png",
+                "r" => "pack://application:,,,/Images/Black Pieces/spr_tower_black.png",
+                "n" => "pack://application:,,,/Images/Black Pieces/spr_knight_black.png",
+                "b" => "pack://application:,,,/Images/Black Pieces/spr_bishop_black.png",
+                "q" => "pack://application:,,,/Images/Black Pieces/spr_queen_black.png",
+                "k" => "pack://application:,,,/Images/Black Pieces/spr_king_black.png",
+                _ => ""
+            };
         }
 
     }
