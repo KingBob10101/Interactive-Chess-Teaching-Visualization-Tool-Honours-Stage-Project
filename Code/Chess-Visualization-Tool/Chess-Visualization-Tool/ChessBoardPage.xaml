@@ -43,6 +43,14 @@
                     FontSize="16"/>
             </StackPanel>
 
+            <Button
+                Content="Reset"
+                Click="ResetButton_Click"
+                Width="80"
+                Height="25"
+                Margin="0,15,0,0"
+                HorizontalAlignment="Left"
+                />
         </StackPanel>
 
     </Grid>

@@ -19,7 +19,7 @@ namespace Chess_Visualization_Tool
     /// </summary>
     public partial class ChessBoardPage : Page
     {
-        private readonly ChessBoard board = new() { AutoEndgameRules = AutoEndgameRules.All };
+        private ChessBoard board = new() { AutoEndgameRules = AutoEndgameRules.All };
 
         private string[,] BoardArray;
 
@@ -33,6 +33,14 @@ namespace Chess_Visualization_Tool
 
             BoardArray = ConvertBoardStateToArray(board);
 
+            BuildBoard();
+        }
+
+        private void ResetButton_Click(object sender, RoutedEventArgs e)
+        {
+            board = new() { AutoEndgameRules = AutoEndgameRules.All };
+            Board.Text = board.ToAscii();
+            BoardArray = ConvertBoardStateToArray(board);
             BuildBoard();
         }
 
