@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Chess;
+using Chess_Visualization_Tool.Pieces;
 
 namespace Chess_Visualization_Tool
 {
@@ -23,15 +24,15 @@ namespace Chess_Visualization_Tool
 
         private string[,] BoardArray;
 
-        string SelectedPiece = "";
+        string SelectedPieceLocation = "";
+
+        string lastMove = "";
 
         public ChessBoardPage()
         {
             InitializeComponent();
 
             Board.Text = board.ToAscii();
-
-            BoardArray = ConvertBoardStateToArray(board);
 
             BuildBoard();
         }
@@ -40,7 +41,6 @@ namespace Chess_Visualization_Tool
         {
             board = new() { AutoEndgameRules = AutoEndgameRules.All };
             Board.Text = board.ToAscii();
-            BoardArray = ConvertBoardStateToArray(board);
             BuildBoard();
         }
 
@@ -56,7 +56,7 @@ namespace Chess_Visualization_Tool
                 int j = 0;
                 foreach (char ch in BoardLines[i+ 1])
                 {
-                    if (!IsVaildPiece(ch))
+                    if (!ChessHelper.IsVaildPiece(ch))
                     {
                         continue;
                     }
@@ -70,74 +70,10 @@ namespace Chess_Visualization_Tool
             return BoardArray;
         }
 
-        private static bool IsVaildPiece(char ch)
-        {
-            return char.ToLower(ch) switch
-            {
-                'p' => true,
-                'r' => true,
-                'n' => true,
-                'b' => true,
-                'q' => true,
-                'k' => true,
-                '.' => true,
-                _ => false
-            };
-        }
-
-        private static string ConvertToChessNotation(string Cord)
-        {
-            string output = "";
-
-            string[] spiltCord = Cord.Split(',');
-            int x = int.Parse(spiltCord[0]);
-            int y = int.Parse(spiltCord[1]);
-
-            switch (x)
-            {
-                case 0:
-                    output = "a";
-                    break;
-                case 1:
-                    output = "b";
-                    break;
-                case 2:
-                    output = "c";
-                    break;
-                case 3:
-                    output = "d";
-                    break;
-                case 4:
-                    output = "e";
-                    break;
-                case 5:
-                    output = "f";
-                    break;
-                case 6:
-                    output = "g";
-                    break;
-                case 7:
-                    output = "h";
-                    break;
-            }
-
-            return y switch
-            {
-                0 => output + 8,
-                1 => output + 7,
-                2 => output + 6,
-                3 => output + 5,
-                4 => output + 4,
-                5 => output + 3,
-                6 => output + 2,
-                7 => output + 1,
-                _ => "",
-            };
-        }
-
         private void BuildBoard()
         {
             BoardGridBoardGrid.Children.Clear();
+            BoardArray = ConvertBoardStateToArray(board);
 
             bool IsWhite = true;
             for (int i = 0; i < 8; i++)
@@ -148,7 +84,7 @@ namespace Chess_Visualization_Tool
 
                     Button BoardCell = new()
                     {
-                        Tag = $"{j},{i}",
+                        Tag = $"{i},{j}",
                         Foreground = Brushes.White,
                         BorderThickness = new Thickness(0,0,0,0),
                     };
@@ -199,31 +135,38 @@ namespace Chess_Visualization_Tool
         {
             if (sender is Button Cell && Cell.Tag is string tag)
             {
-                if (string.IsNullOrEmpty(SelectedPiece))
+                string NewSelectedPieceLocation = ChessHelper.ConvertToChessNotation(tag);
+                if (string.IsNullOrEmpty(SelectedPieceLocation))
                 {
-                    SelectedPiece = ConvertToChessNotation(tag);
-                    HighlightCell(tag);
+                    SelectedPieceLocation = NewSelectedPieceLocation;
+
+                    HighlightValidMoves(PieceHelper.GetValidMoves(BoardArray, tag, ChessHelper.GetPieceTypeFromArray(BoardArray, tag), lastMove));
+
+                    HighlightSelectedCell(tag);
                 }
                 else
                 {
                     try
                     {
-                        board.Move(new Move(SelectedPiece, ConvertToChessNotation(tag)));
+                        board.Move(new Move(SelectedPieceLocation, NewSelectedPieceLocation));
+                        lastMove = $"{ChessHelper.ConvertToArrayNotation(SelectedPieceLocation)}-{ChessHelper.ConvertToArrayNotation(NewSelectedPieceLocation)}";
+                        SelectedPieceLocation = "";
+                        BuildBoard();
                     }
                     catch
                     {
+                        SelectedPieceLocation = NewSelectedPieceLocation;
+                        BuildBoard();
+                        HighlightSelectedCell(tag);
                     }
 
-                    SelectedPiece = "";
                     Board.Text = board.ToAscii();
-                    BoardArray = ConvertBoardStateToArray(board);
-                    BuildBoard();
                 }
             }
 
         }
 
-        private void HighlightCell(string Cord)
+        private void HighlightSelectedCell(string Cord)
         {
             string[] spiltCord = Cord.Split(',');
             int x = int.Parse(spiltCord[0]);
@@ -233,6 +176,28 @@ namespace Chess_Visualization_Tool
                 if (Cell.Tag is string tag && tag == $"{x},{y}")
                 {
                     Cell.Background = Brushes.Yellow;
+                }
+            }
+        }
+
+        private void HighlightValidMoves(List<string> ValidMoves)
+        {
+            if (ValidMoves == null || ValidMoves.Count == 0)
+            {
+                return;
+            }
+
+            foreach (string move in ValidMoves)
+            {
+                string[] spiltCord = move.Split(',');
+                int x = int.Parse(spiltCord[0]);
+                int y = int.Parse(spiltCord[1]);
+                foreach (Button Cell in BoardGridBoardGrid.Children)
+                {
+                    if (Cell.Tag is string tag && tag == $"{x},{y}")
+                    {
+                        Cell.Background = Brushes.Blue;
+                    }
                 }
             }
         }
